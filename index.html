@@ -1,27 +1,108 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KALKULATOR</title>
+  <meta charset="UTF-8">
+  <title>Clav Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #1e1e2f, #2c2c54);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      color: white;
+    }
+
+    .calculator {
+      background: #2f2f4f;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      width: 300px;
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: 20px;
+      letter-spacing: 1px;
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 5px 0;
+      border-radius: 10px;
+      border: none;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    button {
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    .operator {
+      background: #ff9f43;
+      color: white;
+    }
+
+    .equal {
+      background: #1dd1a1;
+      grid-column: span 2;
+    }
+
+    .clear {
+      background: #ee5253;
+      grid-column: span 2;
+    }
+
+    #hasil {
+      margin-top: 15px;
+      font-size: 18px;
+      min-height: 24px;
+    }
+  </style>
 </head>
 <body>
 
-    <center>
-        <h1>First Kalkulator Clav</h1>
+  <div class="calculator">
+    <h1>⚡ Clav Calculator</h1>
 
-        <input type="number" id="angka1" placeholder="Angka pertama">
-        <input type="number" id="angka2" placeholder="Angka kedua">
-        <br><br>
+    <input type="number" id="angka1" placeholder="Angka pertama">
+    <input type="number" id="angka2" placeholder="Angka kedua">
 
-        <button id="tambah">(+)</button>
-        <button id="kurang">(-)</button>
-        <button id="kali">(x)</button>
-        <button id="bagi">(:)</button>
+    <div class="buttons">
+      <button class="operator" data-op="+">+</button>
+      <button class="operator" data-op="-">-</button>
+      <button class="operator" data-op="*">×</button>
+      <button class="operator" data-op="/">÷</button>
 
-        <p id="hasilKalkulator"></p>
-    </center>
+      <button class="equal" id="hitung">Hitung</button>
+      <button class="clear" id="reset">Reset</button>
+    </div>
 
-    <script src="script.js"></script>
+    <p id="hasil"></p>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
